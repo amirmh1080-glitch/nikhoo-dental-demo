@@ -24,8 +24,9 @@ body.display-only{background:#101b2d;overflow:hidden}body.display-only .sidebar,
 .queue{font-size:clamp(64px,9vw,100px);text-shadow:0 0 30px #c8a96a44}
 .nextname{font-size:clamp(23px,3vw,34px);margin-top:4px}
 .nexttime{font-size:13px;line-height:2;margin-top:12px}
-.call-message{margin:18px auto 0;padding:13px 18px;width:fit-content;max-width:100%;border-radius:14px;background:#ffffff12;border:1px solid #ffffff22;color:#f5e4bd;font-size:clamp(14px,2vw,19px);font-weight:700}
-.call-message.urgent{background:#c8a96a20;border-color:#d8b56e;color:#ffe6ad;animation:pulse 1.2s ease-in-out infinite alternate}
+.call-message{margin:22px auto 0;padding:20px 26px;width:min(100%,680px);max-width:100%;border-radius:18px;background:linear-gradient(135deg,#ffffff18,#ffffff0b);border:2px solid #c8a96a88;color:#fff0cb;font-size:clamp(19px,2.5vw,27px);line-height:1.8;font-weight:800;box-shadow:0 12px 35px #0003;transition:all .25s}
+.call-message.urgent{background:linear-gradient(135deg,#b77924,#8f4b16);border:3px solid #ffe0a0;color:#fff;box-shadow:0 0 0 5px #f2c87925,0 0 55px #f0b84d88;animation:pulse 1s ease-in-out infinite alternate;font-size:clamp(24px,3.2vw,36px);padding:25px 30px}
+.call-message .call-sub{display:block;font-size:.62em;font-weight:600;opacity:.95;margin-top:3px}
 @keyframes pulse{to{box-shadow:0 0 25px #c8a96a55;transform:scale(1.015)}}
 .waitrow{backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
 .waitrow.current{box-shadow:0 0 20px #c8a96a22}
@@ -255,16 +256,17 @@ function tick(){
  const queue=people.filter(p=>p.date===today&&/^\d{2}:\d{2}$/.test(p.roomTime||'')&&p.status!=='done'&&p.status!=='cancel').sort((a,b)=>a.roomTime.localeCompare(b.roomTime)||Number(a.id)-Number(b.id));
  if(activeCallId!==null&&now>=activeCallUntil){calledToday.add(String(activeCallId));persistCalled();activeCallId=null;activeCallUntil=0}
  let p=activeCallId!==null?queue.find(x=>String(x.id)===String(activeCallId)):null;
- if(!p){p=queue.find(x=>!calledToday.has(String(x.id)))||null;if(p&&now>=roomDateTime(p).getTime()){activeCallId=p.id;activeCallUntil=now+10000}}
- const isCalling=activeCallId!==null&&p&&now<activeCallUntil;
+ if(!p){activeCallId=null;activeCallUntil=0;p=queue.find(x=>!calledToday.has(String(x.id)))||null;const scheduled=p?roomDateTime(p):null;if(p&&scheduled instanceof Date&&!Number.isNaN(scheduled.getTime())&&now>=scheduled.getTime()){activeCallId=p.id;activeCallUntil=now+20000}}
+ const scheduledAt=p?roomDateTime(p):null;
+ const isCalling=activeCallId!==null&&!!p&&now<(activeCallUntil||0)&&scheduledAt instanceof Date&&!Number.isNaN(scheduledAt.getTime())&&now>=scheduledAt.getTime();
  $('#nextCard')?.classList.toggle('calling',!!isCalling);
  $('#nextLabel').textContent=isCalling?'فراخوان مراجعه‌کننده · PLEASE ENTER':'نوبت بعدی · NEXT PATIENT';
  $('#nextNum').textContent=p?fa(p.id):'—';
  $('#nextName').textContent=p?p.first+' '+p.last:'نوبتی در صف باقی نمانده است';
  $('#nextTime').textContent=p?'ساعت رزرو: '+(p.appointmentTime||'—')+' | ساعت ورود به اتاق: '+p.roomTime:'برای امروز نوبت زمان‌بندی‌شده‌ای ثبت نشده است';
  const msg=$('#callMessage');msg.classList.toggle('urgent',!!isCalling);
- if(isCalling){const left=Math.max(0,Math.ceil((activeCallUntil-now)/1000));msg.textContent='نوبت شما فرارسیده است؛ لطفاً وارد اتاق شوید · '+fa(left)+' ثانیه';}
- else if(p){const diff=Math.max(0,roomDateTime(p).getTime()-now),mins=Math.floor(diff/60000),secs=Math.floor((diff%60000)/1000);msg.textContent=diff>0?'زمان باقی‌مانده تا ورود: '+fa(mins)+' دقیقه و '+fa(secs)+' ثانیه':'در حال آماده‌سازی فراخوان...';}
+ if(isCalling){const left=Math.max(0,Math.ceil((activeCallUntil-now)/1000));msg.innerHTML='🔔 زمان ورود شما فرارسیده است؛ لطفاً وارد اتاق شوید<span class="call-sub">مراجعه‌کننده گرامی، هم‌اکنون به اتاق دندان‌پزشکی مراجعه کنید · '+fa(left)+' ثانیه</span>';}
+ else if(p){const diff=Math.max(0,scheduledAt.getTime()-now),mins=Math.floor(diff/60000),secs=Math.floor((diff%60000)/1000);msg.innerHTML=diff>0?'⏳ تا زمان ورود شما باقی مانده است: '+fa(mins)+' دقیقه و '+fa(secs)+' ثانیه<span class="call-sub">لطفاً تا اعلام زمان ورود در سالن انتظار بمانید.</span>':'در حال آماده‌سازی فراخوان...';}
  else{msg.textContent='تمام نوبت‌های امروز فراخوان شده‌اند.'}
  $('#waitList').innerHTML='<div class="waitrow head"><span>نام مراجعه‌کننده</span><span>ساعت رزرو</span><span>ورود به اتاق</span></div>'+queue.filter(x=>!calledToday.has(String(x.id))).map(x=>'<div class="waitrow '+(p&&String(x.id)===String(p.id)?'current':'')+'"><strong>'+esc(x.first+' '+x.last)+'</strong><span dir="ltr">'+esc(x.appointmentTime||'—')+'</span><span dir="ltr">'+esc(x.roomTime||'—')+'</span></div>').join('');
 }
