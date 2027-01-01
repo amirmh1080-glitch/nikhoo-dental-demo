@@ -108,6 +108,56 @@ th{padding:11px 13px}
 @media(max-width:950px) and (min-width:651px){.sidebar{width:190px}.main{padding:18px}.hero-banner{min-height:130px}}
 @media(max-width:650px){.sidebar{width:auto;padding:10px 12px;gap:9px}.brand{justify-content:flex-start;flex-wrap:nowrap}.brand>div:last-child{display:block}.sidebar-toggle{margin-right:auto;order:3}.shell.sidebar-collapsed .sidebar{width:auto;padding:10px 12px}.shell.sidebar-collapsed .brand{justify-content:flex-start;flex-wrap:nowrap}.shell.sidebar-collapsed .brand>div:last-child{display:block}.shell.sidebar-collapsed .nav-label{display:inline}.shell.sidebar-collapsed .side-note{display:none}.shell.sidebar-collapsed .nav button{justify-content:flex-start;padding:9px 11px}.main{padding:16px 12px 26px}.hero-banner{min-height:120px;padding:13px 14px;margin-bottom:13px}.hero-art{min-width:95px;width:31%;max-height:100px}.hero-art svg{max-height:100px}.hero-copy h2{font-size:14px}.hero-copy p{font-size:9px}.hero-tags{font-size:8px;gap:7px;margin-top:7px}.topbar{margin-bottom:14px}}
 
+
+/* NIKHOO DENTAL — cohesive visual system & usability pass */
+:root{--bg:#f5f7fa;--navy:#14243a;--navy2:#203653;--gold:#c5a66d;--ink:#1b2a3b;--muted:#718096;--line:#e5eaf0;--white:#fff;--green:#16856a;--red:#c95560;--blue:#4776b8;--shadow:0 10px 28px rgba(20,36,58,.065)}
+body{background:linear-gradient(135deg,#f7f8fa 0%,#f0f3f7 100%);color:var(--ink)}
+.sidebar{background:linear-gradient(180deg,#172a43 0%,#101d30 100%);box-shadow:8px 0 28px #14243a0b}
+.main{max-width:1800px}
+.topbar{padding-bottom:15px;border-bottom:1px solid #dfe5ec}
+.eyebrow{color:#9c7b43;letter-spacing:1.6px}
+.topbar h1{font-weight:800;letter-spacing:-.4px}
+.datepill,.userpill{box-shadow:0 3px 12px #14243a08}
+.hero-banner{background:radial-gradient(circle at 78% 50%,#385577 0%,transparent 32%),linear-gradient(112deg,#14243a 0%,#203955 60%,#263e5b 100%);border:1px solid #c5a66d55;box-shadow:0 14px 34px #14243a18}
+.hero-glow{background:#d5b77922}
+.stat{position:relative;border:1px solid #e4e9ef;box-shadow:0 7px 22px #14243a08;overflow:hidden}
+.stat:after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#c5a66d,#ead8b4);opacity:.85}
+.staticon{background:#f5f0e7;color:#92713b}
+.stat strong{font-variant-numeric:tabular-nums;color:#172a43}
+.panel{border:1px solid #e2e8ef;box-shadow:0 10px 30px #14243a0a}
+.panelhead{background:linear-gradient(180deg,#fff,#fcfdff)}
+.panelhead h2{font-weight:800}
+.btn{min-height:38px;box-shadow:0 3px 9px #14243a0a}
+.primary{background:linear-gradient(135deg,#203955,#14243a)}
+.gold{background:linear-gradient(135deg,#d8bd89,#bd9b5b);color:#17243a}
+.outline{border-color:#dce3eb}
+.search input,select,.field input,.field select{transition:border-color .18s,box-shadow .18s}
+.search input:focus,select:focus,.field input:focus,.field select:focus{border-color:#b99a61;box-shadow:0 0 0 3px #c5a66d24}
+th{background:#f7f9fb;color:#637286;letter-spacing:.1px}
+td{color:#344256}
+tbody tr{transition:background .16s}
+tbody tr:hover{background:#f8fafc}
+.status{border:1px solid transparent}
+.s-booked{background:#edf3fc;color:#3d68a5;border-color:#dce7f7}
+.s-arrived{background:#e8f6f1;color:#14775e;border-color:#d5eee5}
+.s-done{background:#f1f3f6;color:#596575;border-color:#e5e8ed}
+.s-cancel{background:#fff0f1;color:#b84450;border-color:#f8dfe2}
+.mini{min-width:32px;min-height:31px}
+.footerline{background:#fcfdff;border-top:1px solid #edf0f4}
+.modal{border:1px solid #e7ebf0;box-shadow:0 28px 90px #07142640}
+.modalhead h3{font-weight:800}
+.notice{background:#f7f9fb;border:1px solid #edf0f4;border-radius:10px;padding:10px 12px}
+.toast{border:1px solid #ffffff20;box-shadow:0 12px 34px #101b2d30}
+.sidebar-toggle:focus-visible,.nav button:focus-visible,.btn:focus-visible,.mini:focus-visible,.fullscreen-btn:focus-visible{outline:3px solid #e4c98f;outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+.empty{padding:48px 18px!important}
+@media(min-width:1200px){.main{padding-left:36px;padding-right:36px}.hero-banner{min-height:150px}.stats{gap:14px}}
+@media(max-width:900px){.panelhead{flex-wrap:wrap}.panelhead>div:last-child{width:100%}.panelhead>div:last-child .btn{flex:1}}
+@media(max-width:650px){.topbar{border:0;padding-bottom:0}.hero-banner{box-shadow:0 8px 22px #14243a18}.stat{min-width:0}.stat small{font-size:9px}.footerline{gap:8px;flex-wrap:wrap;padding:12px}.panelhead>div:last-child{display:grid!important;grid-template-columns:1fr 1fr}.panelhead>div:last-child .btn{font-size:10px;padding:9px 7px}.toolbar select,.toolbar .btn{flex:1}.tablewrap{border-top:1px solid #edf0f4}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* TV mode must contain only the waiting-room display. */
+body.display-only .hero-banner,body.waiting-mode .hero-banner{display:none!important}
+
 </style></head>
 <body>
 <div class="shell">
@@ -122,7 +172,7 @@ th{padding:11px 13px}
 <section class="view active" id="dashboard">
  <div class="stats">
   <div class="stat"><div class="stathead">کل نوبت‌ها <span class="staticon">▤</span></div><strong id="total">۰</strong><small>تمام نوبت‌های ثبت‌شده</small></div>
-  <div class="stat"><div class="stathead">در انتظار مراجعه <span class="staticon">◷</span></div><strong id="booked">۰</strong><small>نوبت‌های امروز و آینده</small></div>
+  <div class="stat"><div class="stathead">در انتظار مراجعه <span class="staticon">◷</span></div><strong id="booked">۰</strong><small>نوبت‌های رزرو شده</small></div>
   <div class="stat"><div class="stathead">مراجعه کرده <span class="staticon">✓</span></div><strong id="arrived">۰</strong><small>مراجعان حاضر در کلینیک</small></div>
   <div class="stat"><div class="stathead">تکمیل‌شده <span class="staticon">✧</span></div><strong id="done">۰</strong><small>ویزیت‌های پایان‌یافته</small></div>
  </div>
@@ -143,20 +193,21 @@ th{padding:11px 13px}
 </div><div class="notice">این پروژه صرفاً نمونه نمایشی است. اطلاعات واقعی بیماران یا کد ملی واقعی را وارد نکنید؛ داده‌ها در حافظه مرورگر همین دستگاه ذخیره می‌شوند.</div><div class="modalfoot"><button type="button" class="btn outline" id="cancelBtn">انصراف</button><button class="btn primary" type="submit">ذخیره نوبت</button></div></form></div></div><div class="toast" id="toast"></div>
 <script>
 const KEY='nikhoo_demo_appointments_v1';
+const CALL_KEY='nikhoo_demo_called_v1';
 const shellEl=document.querySelector('.shell');
 const sidebarToggle=document.getElementById('sidebarToggle');
 if(localStorage.getItem('nikhoo_sidebar_collapsed')==='1')shellEl.classList.add('sidebar-collapsed');
 sidebarToggle?.addEventListener('click',()=>{shellEl.classList.toggle('sidebar-collapsed');localStorage.setItem('nikhoo_sidebar_collapsed',shellEl.classList.contains('sidebar-collapsed')?'1':'0')});
 
 const sample=[{id:1,first:'آرمان',last:'رضایی',phone:'09120000001',date:new Date().toISOString().slice(0,10),national:'0000000001',roomTime:'09:30',status:'booked'},{id:2,first:'سارا',last:'محمدی',phone:'09120000002',date:new Date().toISOString().slice(0,10),national:'0000000002',roomTime:'10:00',status:'arrived'},{id:3,first:'پارسا',last:'احمدی',phone:'09120000003',date:new Date().toISOString().slice(0,10),national:'0000000003',roomTime:'10:30',status:'done'}];
-let people=JSON.parse(localStorage.getItem(KEY)||'null')||sample;let editing=null;
+let people;try{const saved=localStorage.getItem(KEY);const parsed=saved===null?sample:JSON.parse(saved);people=Array.isArray(parsed)?parsed:sample;}catch(_){people=sample;}let editing=null;
 const syncChannel=('BroadcastChannel' in window)?new BroadcastChannel('nikhoo-clinic-live-v1'):null;
 if(syncChannel)syncChannel.onmessage=e=>{if(e.data?.type==='appointments-updated'&&Array.isArray(e.data.people)){people=e.data.people;localStorage.setItem(KEY,JSON.stringify(people));render();tick();}};
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{people=JSON.parse(e.newValue)||[];render();tick();}catch(_){}}});
 const $=s=>document.querySelector(s),fa=n=>Number(n).toLocaleString('fa-IR');
 const statusText={booked:'رزرو شده',arrived:'حاضر در کلینیک',done:'تکمیل شده',cancel:'لغو شده'};
-function save(){localStorage.setItem(KEY,JSON.stringify(people));if(syncChannel)syncChannel.postMessage({type:'appointments-updated',people});render();tick();showToast('اطلاعات با موفقیت ذخیره شد');}
-function render(){const q=$('#search').value.trim().toLowerCase(),f=$('#filter').value;const list=people.filter(p=>(f==='all'||p.status===f)&&[p.first,p.last,p.phone,p.national].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.date+a.roomTime).localeCompare(b.date+b.roomTime));$('#rows').innerHTML=list.length?list.map(p=>`<tr><td class="num">${fa(p.id)}</td><td><span class="person">${esc(p.first)} ${esc(p.last)}</span><span class="sub">مراجع کلینیک</span></td><td dir="ltr">${esc(p.phone||'—')}</td><td dir="ltr">${esc(p.date)}</td><td>${esc(p.national||'—')}</td><td dir="ltr">${esc(p.appointmentTime||p.roomTime||'—')}</td><td dir="ltr">${esc(p.roomTime||'—')}</td><td><span class="status s-${p.status}">${statusText[p.status]}</span></td><td><div class="actions"><button class="mini" onclick="editPerson(${p.id})" title="ویرایش">✎</button><button class="mini" onclick="removePerson(${p.id})" title="حذف">⌫</button></div></td></tr>`).join(''):'<tr><td colspan="8" class="empty">موردی برای نمایش وجود ندارد.</td></tr>';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(people));if(syncChannel)syncChannel.postMessage({type:'appointments-updated',people});render();tick();showToast('اطلاعات با موفقیت ذخیره شد');}catch(_){showToast('ذخیره‌سازی مرورگر در دسترس نیست؛ فضای ذخیره‌سازی را بررسی کنید.');}}
+function render(){const q=$('#search').value.trim().toLowerCase(),f=$('#filter').value;const list=people.filter(p=>(f==='all'||p.status===f)&&[p.first,p.last,p.phone,p.national].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.date+a.roomTime).localeCompare(b.date+b.roomTime));$('#rows').innerHTML=list.length?list.map(p=>`<tr><td class="num">${fa(p.id)}</td><td><span class="person">${esc(p.first)} ${esc(p.last)}</span><span class="sub">مراجع کلینیک</span></td><td dir="ltr">${esc(p.phone||'—')}</td><td dir="ltr">${esc(p.date)}</td><td>${esc(p.national||'—')}</td><td dir="ltr">${esc(p.appointmentTime||p.roomTime||'—')}</td><td dir="ltr">${esc(p.roomTime||'—')}</td><td><span class="status s-${p.status}">${statusText[p.status]}</span></td><td><div class="actions"><button class="mini" onclick="editPerson(${p.id})" title="ویرایش">✎</button><button class="mini" onclick="removePerson(${p.id})" title="حذف">⌫</button></div></td></tr>`).join(''):'<tr><td colspan="9" class="empty">موردی برای نمایش وجود ندارد.</td></tr>';
 $('#total').textContent=fa(people.length);$('#booked').textContent=fa(people.filter(p=>p.status==='booked').length);$('#arrived').textContent=fa(people.filter(p=>p.status==='arrived').length);$('#done').textContent=fa(people.filter(p=>p.status==='done').length);$('#countLabel').textContent=fa(list.length)+' نوبت نمایش داده می‌شود';}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function showToast(t){$('#toast').textContent=t;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2300)}
@@ -169,14 +220,16 @@ $('#patientForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));$('#pageTitle').textContent=b.dataset.view==='waiting'?'نمایشگر سالن انتظار':'مدیریت نوبت‌های کلینیک';});
 $('#exportBtn').onclick=()=>{const head=['ردیف','نام','نام خانوادگی','تلفن','تاریخ','کد ملی','ساعت رزرو','ساعت ورود به اتاق','وضعیت'];const lines=[head,...people.map(p=>[p.id,p.first,p.last,p.phone,p.date,p.national,p.appointmentTime,p.roomTime,statusText[p.status]])].map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(','));const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nikhoo-appointments-demo.csv';a.click();URL.revokeObjectURL(a.href)};
 let activeCallId=null,activeCallUntil=0;const calledToday=new Set();let callDate='';
+function persistCalled(){try{localStorage.setItem(CALL_KEY,JSON.stringify({date:callDate,ids:[...calledToday]}));}catch(_){}}
+function restoreCalled(day){try{const s=JSON.parse(localStorage.getItem(CALL_KEY)||'null');return s&&s.date===day&&Array.isArray(s.ids)?s.ids.map(String):[];}catch(_){return [];}}
 function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function roomDateTime(p){if(!p.roomTime)return null;const [y,m,day]=p.date.split('-').map(Number),[hh,mm]=p.roomTime.split(':').map(Number);return new Date(y,m-1,day,hh,mm,0,0)}
 function tick(){
  const d=new Date(),now=d.getTime(),today=localDate(d);
  $('#clock').textContent=d.toLocaleTimeString('fa-IR',{hour12:false});
- if(callDate!==today){callDate=today;calledToday.clear();activeCallId=null;activeCallUntil=0}
- const queue=people.filter(p=>p.date===today&&p.roomTime&&p.status!=='done'&&p.status!=='cancel').sort((a,b)=>a.roomTime.localeCompare(b.roomTime)||Number(a.id)-Number(b.id));
- if(activeCallId!==null&&now>=activeCallUntil){calledToday.add(String(activeCallId));activeCallId=null;activeCallUntil=0}
+ if(callDate!==today){callDate=today;calledToday.clear();restoreCalled(today).forEach(id=>calledToday.add(id));activeCallId=null;activeCallUntil=0}
+ const queue=people.filter(p=>p.date===today&&/^\\d{2}:\\d{2}$/.test(p.roomTime||'')&&p.status!=='done'&&p.status!=='cancel').sort((a,b)=>a.roomTime.localeCompare(b.roomTime)||Number(a.id)-Number(b.id));
+ if(activeCallId!==null&&now>=activeCallUntil){calledToday.add(String(activeCallId));persistCalled();activeCallId=null;activeCallUntil=0}
  let p=activeCallId!==null?queue.find(x=>String(x.id)===String(activeCallId)):null;
  if(!p){p=queue.find(x=>!calledToday.has(String(x.id)))||null;if(p&&now>=roomDateTime(p).getTime()){activeCallId=p.id;activeCallUntil=now+10000}}
  const isCalling=activeCallId!==null&&p&&now<activeCallUntil;
