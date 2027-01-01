@@ -62,12 +62,58 @@ body.display-only .waiting:before,body.display-only .waiting:after,body.waiting-
 @media(max-width:650px){.hero-banner{min-height:160px;padding:18px 17px;gap:5px}.hero-art{width:34%;min-width:105px;margin-left:-7px}.hero-copy h2{font-size:16px;line-height:1.7}.hero-copy p{font-size:10px}.hero-tags{gap:8px;font-size:9px;margin-top:10px}.tooth-logo{width:39px;height:39px}}
 
 .wait-logo{display:inline-flex;vertical-align:middle;margin-left:10px}.wait-logo .tooth-logo{width:30px;height:30px}
+
+/* Refined compact dashboard layout */
+.sidebar{width:210px;padding:20px 13px;gap:24px;transition:width .28s ease,padding .28s ease;flex:0 0 auto}
+.brand{gap:9px;padding:4px 3px;position:relative}
+.brandmark{width:42px;height:42px;flex:0 0 42px}
+.brand b{font-size:13px;white-space:nowrap}
+.brand small{font-size:9px}
+.sidebar-toggle{width:30px;height:30px;flex:0 0 30px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff0d;color:#d9c18f;display:grid;place-items:center;font-size:15px;transition:.2s}
+.sidebar-toggle:hover{background:#ffffff20;color:#fff}
+.nav{gap:6px}
+.nav button{min-height:43px;padding:10px 11px;gap:10px;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.nav button.active{background:linear-gradient(100deg,#ffffff18,#ffffff08);border-color:#c8a96a35;box-shadow:inset -2px 0 #c8a96a}
+.nav button:hover{transform:translateX(-2px)}
+.nav .ico{width:23px;flex:0 0 23px}
+.nav-label{white-space:nowrap}
+.side-note{font-size:10px;padding:11px;line-height:1.9}
+.main{padding:22px 28px 34px}
+.topbar{margin-bottom:19px}
+.topbar h1{font-size:21px}
+.hero-banner{min-height:145px;padding:17px 24px;margin-bottom:17px;border-radius:17px}
+.hero-copy h2{font-size:clamp(17px,1.9vw,22px);margin:5px 0;line-height:1.65}
+.hero-copy p{font-size:11px}
+.hero-tags{margin-top:10px;gap:14px}
+.hero-art{width:min(26%,220px);min-width:150px;max-height:130px}
+.hero-art svg{max-height:130px}
+.hero-kicker{font-size:9px}
+.stats{gap:12px;margin-bottom:17px}
+.stat{padding:15px 16px;border-radius:14px}
+.stat strong{font-size:23px;margin-top:8px}
+.stathead{font-size:11px}
+.panel{border-radius:16px}
+.panelhead{padding:16px 19px}
+.toolbar{padding:12px 18px}
+td{padding:12px 13px}
+th{padding:11px 13px}
+.shell.sidebar-collapsed .sidebar{width:76px;padding:18px 9px;gap:24px}
+.shell.sidebar-collapsed .brand{justify-content:center;flex-wrap:wrap;gap:8px;padding:0}
+.shell.sidebar-collapsed .brand>div:last-child{display:none}
+.shell.sidebar-collapsed .brandmark{width:40px;height:40px;flex-basis:40px}
+.shell.sidebar-collapsed .sidebar-toggle{order:2}
+.shell.sidebar-collapsed .nav button{justify-content:center;padding:10px 5px}
+.shell.sidebar-collapsed .nav-label,.shell.sidebar-collapsed .side-note{display:none}
+.shell.sidebar-collapsed .nav .ico{width:24px;flex-basis:24px;font-size:19px}
+@media(max-width:950px) and (min-width:651px){.sidebar{width:190px}.main{padding:18px}.hero-banner{min-height:130px}}
+@media(max-width:650px){.sidebar{width:auto;padding:10px 12px;gap:9px}.brand{justify-content:flex-start;flex-wrap:nowrap}.brand>div:last-child{display:block}.sidebar-toggle{margin-right:auto;order:3}.shell.sidebar-collapsed .sidebar{width:auto;padding:10px 12px}.shell.sidebar-collapsed .brand{justify-content:flex-start;flex-wrap:nowrap}.shell.sidebar-collapsed .brand>div:last-child{display:block}.shell.sidebar-collapsed .nav-label{display:inline}.shell.sidebar-collapsed .side-note{display:none}.shell.sidebar-collapsed .nav button{justify-content:flex-start;padding:9px 11px}.main{padding:16px 12px 26px}.hero-banner{min-height:120px;padding:13px 14px;margin-bottom:13px}.hero-art{min-width:95px;width:31%;max-height:100px}.hero-art svg{max-height:100px}.hero-copy h2{font-size:14px}.hero-copy p{font-size:9px}.hero-tags{font-size:8px;gap:7px;margin-top:7px}.topbar{margin-bottom:14px}}
+
 </style></head>
 <body>
 <div class="shell">
 <aside class="sidebar">
- <div class="brand"><div class="brandmark"><svg class="tooth-logo" viewBox="0 0 64 64" role="img" aria-label="لوگوی دندان نیکخو"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d69a"/><stop offset=".48" stop-color="#c8a96a"/><stop offset="1" stop-color="#8e6c36"/></linearGradient></defs><path d="M18 7C9 8 6 18 9 29c2 8 5 11 7 21 1 6 5 9 8 5l7-13 7 13c3 4 7 1 8-5 2-10 5-13 7-21C56 18 53 8 44 7c-5-1-8 3-12 3S23 6 18 7Z" fill="none" stroke="url(#lg)" stroke-width="3.3" stroke-linejoin="round"/><path d="M14 27c7 8 28 8 36 0" fill="none" stroke="#f0d69a" stroke-width="2.2" stroke-linecap="round"/><path d="m48 10 2-5 2 5 5 2-5 2-2 5-2-5-5-2Z" fill="#c8a96a"/></svg></div><div><b>NIKHOO DENTAL</b><small>SMART CLINIC</small></div></div>
- <nav class="nav"><button class="active" data-view="dashboard"><span class="ico">▦</span>داشبورد و نوبت‌ها</button><button data-view="waiting"><span class="ico">◷</span>نمایشگر سالن انتظار</button></nav>
+ <div class="brand"><button class="sidebar-toggle" id="sidebarToggle" type="button" title="جمع یا باز کردن منو" aria-label="جمع یا باز کردن منو">☰</button><div class="brandmark"><svg class="tooth-logo" viewBox="0 0 64 64" role="img" aria-label="لوگوی دندان نیکخو"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d69a"/><stop offset=".48" stop-color="#c8a96a"/><stop offset="1" stop-color="#8e6c36"/></linearGradient></defs><path d="M18 7C9 8 6 18 9 29c2 8 5 11 7 21 1 6 5 9 8 5l7-13 7 13c3 4 7 1 8-5 2-10 5-13 7-21C56 18 53 8 44 7c-5-1-8 3-12 3S23 6 18 7Z" fill="none" stroke="url(#lg)" stroke-width="3.3" stroke-linejoin="round"/><path d="M14 27c7 8 28 8 36 0" fill="none" stroke="#f0d69a" stroke-width="2.2" stroke-linecap="round"/><path d="m48 10 2-5 2 5 5 2-5 2-2 5-2-5-5-2Z" fill="#c8a96a"/></svg></div><div><b>NIKHOO DENTAL</b><small>SMART CLINIC</small></div></div>
+ <nav class="nav"><button class="active" data-view="dashboard"><span class="ico">▦</span><span class="nav-label">داشبورد و نوبت‌ها</span></button><button data-view="waiting"><span class="ico">◷</span><span class="nav-label">نمایشگر سالن انتظار</span></button></nav>
  <div class="side-note">✦ پنل مدیریتی کلینیک<br>نسخه نمایشی رابط کاربری<br><span style="color:#c8a96a">NIKHOO · DENTAL CARE</span></div>
 </aside>
 <main class="main">
@@ -97,6 +143,11 @@ body.display-only .waiting:before,body.display-only .waiting:after,body.waiting-
 </div><div class="notice">این پروژه صرفاً نمونه نمایشی است. اطلاعات واقعی بیماران یا کد ملی واقعی را وارد نکنید؛ داده‌ها در حافظه مرورگر همین دستگاه ذخیره می‌شوند.</div><div class="modalfoot"><button type="button" class="btn outline" id="cancelBtn">انصراف</button><button class="btn primary" type="submit">ذخیره نوبت</button></div></form></div></div><div class="toast" id="toast"></div>
 <script>
 const KEY='nikhoo_demo_appointments_v1';
+const shellEl=document.querySelector('.shell');
+const sidebarToggle=document.getElementById('sidebarToggle');
+if(localStorage.getItem('nikhoo_sidebar_collapsed')==='1')shellEl.classList.add('sidebar-collapsed');
+sidebarToggle?.addEventListener('click',()=>{shellEl.classList.toggle('sidebar-collapsed');localStorage.setItem('nikhoo_sidebar_collapsed',shellEl.classList.contains('sidebar-collapsed')?'1':'0')});
+
 const sample=[{id:1,first:'آرمان',last:'رضایی',phone:'09120000001',date:new Date().toISOString().slice(0,10),national:'0000000001',roomTime:'09:30',status:'booked'},{id:2,first:'سارا',last:'محمدی',phone:'09120000002',date:new Date().toISOString().slice(0,10),national:'0000000002',roomTime:'10:00',status:'arrived'},{id:3,first:'پارسا',last:'احمدی',phone:'09120000003',date:new Date().toISOString().slice(0,10),national:'0000000003',roomTime:'10:30',status:'done'}];
 let people=JSON.parse(localStorage.getItem(KEY)||'null')||sample;let editing=null;
 const syncChannel=('BroadcastChannel' in window)?new BroadcastChannel('nikhoo-clinic-live-v1'):null;
