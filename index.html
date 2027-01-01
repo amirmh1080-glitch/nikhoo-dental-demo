@@ -262,22 +262,28 @@ function tick(){
  const d=new Date(),now=d.getTime(),today=localDate(d);
  $('#clock').textContent=d.toLocaleTimeString('fa-IR',{hour12:false});
  if(callDate!==today){callDate=today;calledToday.clear();restoreCalled(today).forEach(id=>calledToday.add(id));activeCallId=null;activeCallUntil=0}
- const queue=people.filter(p=>p.date===today&&roomDateTime(p)&&p.status!=='done'&&p.status!=='cancel').sort((a,b)=>a.roomTime.localeCompare(b.roomTime)||Number(a.id)-Number(b.id));
+ const queue=people.filter(p=>p.date>=today&&roomDateTime(p)&&p.status!=='done'&&p.status!=='cancel').sort((a,b)=>(a.date+a.roomTime).localeCompare(b.date+b.roomTime)||Number(a.id)-Number(b.id));
  if(activeCallId!==null&&now>=activeCallUntil){calledToday.add(String(activeCallId));persistCalled();activeCallId=null;activeCallUntil=0}
- let p=activeCallId!==null?queue.find(x=>String(x.id)===String(activeCallId)):null;
- if(!p){activeCallId=null;activeCallUntil=0;p=queue.find(x=>!calledToday.has(String(x.id)))||null;const scheduled=p?roomDateTime(p):null;if(p&&scheduled instanceof Date&&!Number.isNaN(scheduled.getTime())&&now>=scheduled.getTime()){activeCallId=p.id;activeCallUntil=now+20000}}
+ let p=activeCallId!==null?queue.find(x=>x.date===today&&String(x.id)===String(activeCallId)):null;
+ if(!p){activeCallId=null;activeCallUntil=0;p=queue.find(x=>x.date!==today||!calledToday.has(String(x.id)))||null;const scheduled=p?roomDateTime(p):null;if(p&&p.date===today&&scheduled&&now>=scheduled.getTime()){activeCallId=p.id;activeCallUntil=now+20000}}
  const scheduledAt=p?roomDateTime(p):null;
- const isCalling=activeCallId!==null&&!!p&&now<(activeCallUntil||0)&&scheduledAt instanceof Date&&!Number.isNaN(scheduledAt.getTime())&&now>=scheduledAt.getTime();
+ const isCalling=activeCallId!==null&&!!p&&p.date===today&&now<(activeCallUntil||0)&&scheduledAt&&now>=scheduledAt.getTime();
  $('#nextCard')?.classList.toggle('calling',!!isCalling);
  $('#nextLabel').textContent=isCalling?'فراخوان مراجعه‌کننده · PLEASE ENTER':'نوبت بعدی · NEXT PATIENT';
  $('#nextNum').textContent=p?fa(p.id):'—';
  $('#nextName').textContent=p?p.first+' '+p.last:'نوبتی در صف باقی نمانده است';
- $('#nextTime').textContent=p?'ساعت رزرو: '+(p.appointmentTime||'—')+' | ساعت ورود به اتاق: '+p.roomTime:'برای امروز نوبت زمان‌بندی‌شده‌ای ثبت نشده است';
+ $('#nextTime').textContent=p?(p.date===today?'امروز':'تاریخ نوبت: '+p.date)+' | ساعت رزرو: '+(p.appointmentTime||'—')+' | ساعت ورود به اتاق: '+p.roomTime:'برای امروز و روزهای آینده نوبت زمان‌بندی‌شده‌ای ثبت نشده است';
  const msg=$('#callMessage');msg.classList.toggle('urgent',!!isCalling);
  if(isCalling){const left=Math.max(0,Math.ceil((activeCallUntil-now)/1000));msg.innerHTML='🔔 زمان ورود شما فرارسیده است؛ لطفاً وارد اتاق شوید<span class="call-sub">مراجعه‌کننده گرامی، هم‌اکنون به اتاق دندان‌پزشکی مراجعه کنید · '+fa(left)+' ثانیه</span>';}
- else if(p&&scheduledAt instanceof Date&&!Number.isNaN(scheduledAt.getTime())){const diff=Math.max(0,scheduledAt.getTime()-now),totalSeconds=Math.ceil(diff/1000),mins=Math.floor(totalSeconds/60),secs=totalSeconds%60;msg.innerHTML=diff>0?'<span class="countdown-caption">⏳ زمان باقی‌مانده تا ورود به اتاق</span><strong class="countdown-display" dir="ltr">'+String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0')+'</strong><span class="countdown-detail">'+fa(mins)+' دقیقه و '+fa(secs)+' ثانیه تا ساعت '+esc(p.roomTime)+'</span><span class="call-sub">فعلاً در سالن انتظار بمانید؛ فراخوان دقیقاً در ساعت تعیین‌شده نمایش داده می‌شود.</span>':'در حال آماده‌سازی فراخوان...';}
- else{msg.textContent='تمام نوبت‌های امروز فراخوان شده‌اند.'}
- $('#waitList').innerHTML='<div class="waitrow head"><span>نام مراجعه‌کننده</span><span>ساعت رزرو</span><span>ورود به اتاق</span></div>'+queue.filter(x=>!calledToday.has(String(x.id))).map(x=>'<div class="waitrow '+(p&&String(x.id)===String(p.id)?'current':'')+'"><strong>'+esc(x.first+' '+x.last)+'</strong><span dir="ltr">'+esc(x.appointmentTime||'—')+'</span><span dir="ltr">'+esc(x.roomTime||'—')+'</span></div>').join('');
+ else if(p&&scheduledAt instanceof Date&&!Number.isNaN(scheduledAt.getTime())){
+  const diff=Math.max(0,scheduledAt.getTime()-now),totalMinutes=Math.ceil(diff/60000),days=Math.floor(totalMinutes/1440),hours=Math.floor((totalMinutes%1440)/60),minutes=totalMinutes%60;
+  let headline,detail;
+  if(p.date!==today){const tomorrow=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);const tomorrowKey=localDate(tomorrow);headline=p.date===tomorrowKey?'نوبت بعدی فردا':'نوبت بعدی در '+new Date(scheduledAt.getFullYear(),scheduledAt.getMonth(),scheduledAt.getDate()).toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long'});detail='ساعت ورود به اتاق '+esc(p.roomTime)+' · '+(days>0?fa(days)+' روز و ':'')+(hours?fa(hours)+' ساعت و ':'')+fa(minutes)+' دقیقه باقی مانده';}
+  else if(totalMinutes>=60){headline='⏳ تا نوبت بعدی';detail=(hours?fa(hours)+' ساعت و ':'')+fa(minutes)+' دقیقه تا ساعت '+esc(p.roomTime);}
+  else{headline='⏳ زمان باقی‌مانده تا ورود به اتاق';detail=fa(minutes)+' دقیقه تا ساعت '+esc(p.roomTime);}
+  msg.innerHTML='<span class="countdown-caption">'+headline+'</span><strong class="countdown-display" dir="ltr">'+String(Math.floor(totalMinutes/60)).padStart(2,'0')+':'+String(totalMinutes%60).padStart(2,'0')+'</strong><span class="countdown-detail">'+detail+'</span><span class="call-sub">'+(p.date===today?'فعلاً در سالن انتظار بمانید؛ فراخوان در ساعت تعیین‌شده نمایش داده می‌شود.':'نوبت آینده ثبت شده است؛ لطفاً در تاریخ و ساعت اعلام‌شده مراجعه کنید.')+'</span>';
+ }else{msg.textContent='تمام نوبت‌های امروز و آینده فراخوان شده‌اند.'}
+ $('#waitList').innerHTML='<div class="waitrow head"><span>نام مراجعه‌کننده</span><span>ساعت رزرو</span><span>ورود به اتاق</span></div>'+queue.filter(x=>x.date!==today||!calledToday.has(String(x.id))).map(x=>'<div class="waitrow '+(p&&String(x.id)===String(p.id)&&x.date===p.date?'current':'')+'"><strong>'+esc(x.first+' '+x.last)+'</strong><span dir="ltr">'+esc(x.appointmentTime||'—')+'</span><span dir="ltr">'+esc(x.roomTime||'—')+'</span></div>').join('');
 }
 $('#fullscreenBtn').onclick=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();document.body.classList.add('waiting-mode');$('#fullscreenBtn').textContent='⤢ خروج از تمام‌صفحه'}else{await document.exitFullscreen();document.body.classList.remove('waiting-mode');$('#fullscreenBtn').textContent='⛶ نمایش تمام‌صفحه'}}catch(e){showToast('تمام‌صفحه در این مرورگر پشتیبانی نشد')}};document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;if(!on){document.body.classList.remove('waiting-mode');$('#fullscreenBtn').textContent='⛶ نمایش تمام‌صفحه'}else{document.body.classList.add('waiting-mode');$('#fullscreenBtn').textContent='⛶ نمایش تمام‌صفحه'}});if(new URLSearchParams(window.location.search).get('display')==='waiting'){document.body.classList.add('display-only');document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='waiting'));$('#pageTitle').textContent='نمایشگر سالن انتظار';}
 $('#today').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});render();tick();setInterval(tick,1000);
