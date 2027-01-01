@@ -34,6 +34,25 @@ body.display-only{background:#101b2d;overflow:hidden}body.display-only .sidebar,
 .btn{transition:transform .18s,filter .18s}
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 @media(max-width:650px){.nextcard{padding:25px 15px}.waitbrand{letter-spacing:3px}.waitrow{grid-template-columns:1.3fr .8fr .9fr;padding:10px 8px;font-size:10px}}
+
+/* Clean TV / second-monitor mode */
+html:has(body.display-only),html:has(body.waiting-mode){width:100%;height:100%;overflow:hidden;background:#091321}
+body.display-only,body.waiting-mode{width:100vw;height:100vh;min-height:100vh;margin:0;overflow:hidden!important;overscroll-behavior:none;scrollbar-width:none}
+body.display-only::-webkit-scrollbar,body.waiting-mode::-webkit-scrollbar,
+body.display-only *::-webkit-scrollbar,body.waiting-mode *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+body.display-only *,body.waiting-mode *{scrollbar-width:none}
+body.display-only .main,body.waiting-mode .main{margin:0!important;padding:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important}
+body.display-only #waiting,body.waiting-mode #waiting{display:block!important;width:100vw;height:100vh;overflow:hidden!important}
+body.display-only .waiting,body.waiting-mode .waiting{width:100vw;height:100vh;min-height:100vh;max-height:100vh;margin:0;padding:clamp(14px,2.2vh,28px) 24px;border-radius:0;overflow:hidden!important;justify-content:space-evenly}
+body.display-only .waithead,body.waiting-mode .waithead{position:absolute;top:14px;right:18px;width:auto}
+body.display-only:fullscreen .waithead,body.waiting-mode:fullscreen .waithead{display:none!important}
+body.display-only .waitlist,body.waiting-mode .waitlist{width:min(900px,92vw);max-height:18vh;overflow:hidden;margin:8px auto 0;gap:5px}
+body.display-only .waitrow,body.waiting-mode .waitrow{padding:7px 14px}
+body.display-only .waitfoot,body.waiting-mode .waitfoot{margin-top:5px}
+body.display-only .clock,body.waiting-mode .clock{margin:8px 0}
+body.display-only .nextcard,body.waiting-mode .nextcard{margin:5px 0;padding:clamp(16px,2.5vh,28px) 25px}
+body.display-only .waiting:before,body.display-only .waiting:after,body.waiting-mode .waiting:before,body.waiting-mode .waiting:after{max-width:85vw;max-height:85vh}
+
 </style></head>
 <body>
 <div class="shell">
@@ -111,6 +130,6 @@ function tick(){
  else{msg.textContent='تمام نوبت‌های امروز فراخوان شده‌اند.'}
  $('#waitList').innerHTML='<div class="waitrow head"><span>نام مراجعه‌کننده</span><span>ساعت رزرو</span><span>ورود به اتاق</span></div>'+queue.filter(x=>!calledToday.has(String(x.id))).map(x=>'<div class="waitrow '+(p&&String(x.id)===String(p.id)?'current':'')+'"><strong>'+esc(x.first+' '+x.last)+'</strong><span dir="ltr">'+esc(x.appointmentTime||'—')+'</span><span dir="ltr">'+esc(x.roomTime||'—')+'</span></div>').join('');
 }
-$('#fullscreenBtn').onclick=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();document.body.classList.add('waiting-mode');$('#fullscreenBtn').textContent='⤢ خروج از تمام‌صفحه'}else{await document.exitFullscreen();document.body.classList.remove('waiting-mode');$('#fullscreenBtn').textContent='⛶ نمایش تمام‌صفحه'}}catch(e){showToast('تمام‌صفحه در این مرورگر پشتیبانی نشد')}};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.body.classList.remove('waiting-mode');$('#fullscreenBtn').textContent='⛶ نمایش تمام‌صفحه'}});if(new URLSearchParams(window.location.search).get('display')==='waiting'){document.body.classList.add('display-only');document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='waiting'));$('#pageTitle').textContent='نمایشگر سالن انتظار';}
+$('#fullscreenBtn').onclick=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();document.body.classList.add('waiting-mode');$('#fullscreenBtn').textContent='⤢ خروج از تمام‌صفحه'}else{await document.exitFullscreen();document.body.classList.remove('waiting-mode');$('#fullscreenBtn').textContent='⛶ نمایش تمام‌صفحه'}}catch(e){showToast('تمام‌صفحه در این مرورگر پشتیبانی نشد')}};document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;if(!on){document.body.classList.remove('waiting-mode');$('#fullscreenBtn').textContent='⛶ نمایش تمام‌صفحه'}else{document.body.classList.add('waiting-mode');$('#fullscreenBtn').textContent='⛶ نمایش تمام‌صفحه'}});if(new URLSearchParams(window.location.search).get('display')==='waiting'){document.body.classList.add('display-only');document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='waiting'));$('#pageTitle').textContent='نمایشگر سالن انتظار';}
 $('#today').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});render();tick();setInterval(tick,1000);
 </script></body></html>
