@@ -258,7 +258,7 @@ let activeCallId=null,activeCallUntil=0;const calledToday=new Set();let callDate
 function persistCalled(){try{localStorage.setItem(CALL_KEY,JSON.stringify({date:callDate,ids:[...calledToday]}));}catch(_){}}
 function restoreCalled(day){try{const s=JSON.parse(localStorage.getItem(CALL_KEY)||'null');return s&&s.date===day&&Array.isArray(s.ids)?s.ids.map(String):[];}catch(_){return [];}}
 function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function roomDateTime(p){if(!p||!p.date||!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||!/^\d{2}:\d{2}$/.test(p.roomTime||''))return null;const [y,m,day]=p.date.split('-').map(Number),[hh,mm]=p.roomTime.split(':').map(Number);if(hh<9||hh>18||(hh===18&&mm!==0)||mm%15!==0)return null;const dt=new Date(y,m-1,day,hh,mm,0,0);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===day?dt:null}
+function roomDateTime(p){if(!p||!p.date||!/^\d{4}-\d{2}-\d{2}$/.test(String(p.date)))return null;const time=String(p.roomTime||'').trim().replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));if(!/^\d{1,2}:\d{2}$/.test(time))return null;const [y,m,day]=String(p.date).split('-').map(Number),[hh,mm]=time.split(':').map(Number);if(hh<9||hh>18||mm<0||mm>59||(hh===18&&mm!==0))return null;const dt=new Date(y,m-1,day,hh,mm,0,0);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===day?dt:null}
 function tick(){
  // The waiting screen periodically rereads the shared same-browser storage as a fallback
  // in case a cross-window notification was missed.
@@ -266,7 +266,7 @@ function tick(){
  const d=new Date(),now=d.getTime(),today=localDate(d);
  $('#clock').textContent=d.toLocaleTimeString('fa-IR',{hour12:false});
  if(callDate!==today){callDate=today;calledToday.clear();restoreCalled(today).forEach(id=>calledToday.add(id));activeCallId=null;activeCallUntil=0}
- const queue=people.filter(p=>{const date=String(p.date||'').trim();return /^\\d{4}-\\d{2}-\\d{2}$/.test(date)&&date>=today&&!!roomDateTime(p)&&!['done','cancel'].includes(String(p.status||'booked').toLowerCase());}).sort((a,b)=>(String(a.date)+String(a.roomTime)).localeCompare(String(b.date)+String(b.roomTime))||Number(a.id)-Number(b.id));
+ const queue=people.filter(p=>{const date=String(p.date||'').trim();return /^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=today&&!!roomDateTime(p)&&!['done','cancel'].includes(String(p.status||'booked').toLowerCase());}).sort((a,b)=>(String(a.date)+String(a.roomTime)).localeCompare(String(b.date)+String(b.roomTime))||Number(a.id)-Number(b.id));
  if(activeCallId!==null&&now>=activeCallUntil){calledToday.add(String(activeCallId));persistCalled();activeCallId=null;activeCallUntil=0}
  let p=activeCallId!==null?queue.find(x=>x.date===today&&String(x.id)===String(activeCallId)):null;
  if(!p){activeCallId=null;activeCallUntil=0;p=queue.find(x=>x.date!==today||!calledToday.has(String(x.id)))||null;const scheduled=p?roomDateTime(p):null;if(p&&p.date===today&&scheduled&&now>=scheduled.getTime()){activeCallId=p.id;activeCallUntil=now+20000}}
