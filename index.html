@@ -53,7 +53,7 @@ body.display-only .clock,body.waiting-mode .clock{margin:8px 0}
 body.display-only .nextcard,body.waiting-mode .nextcard{margin:5px 0;padding:clamp(16px,2.5vh,28px) 25px}
 body.display-only .waiting:before,body.display-only .waiting:after,body.waiting-mode .waiting:before,body.waiting-mode .waiting:after{max-width:85vw;max-height:85vh}
 
-</style></head>
+\n/* Dedicated display popup: no page scrollbars or browser-like controls */\nhtml,body{overscroll-behavior:none}\nbody.display-only,body.waiting-mode{overflow:hidden!important;scrollbar-width:none!important}\nbody.display-only::-webkit-scrollbar,body.waiting-mode::-webkit-scrollbar{display:none!important}\nbody.display-only .waiting,body.waiting-mode .waiting{overflow:hidden!important}\nbody.display-only .waithead{position:absolute;top:12px;right:16px}\n</style></head>
 <body>
 <div class="shell">
 <aside class="sidebar">
@@ -102,7 +102,7 @@ function showToast(t){$('#toast').textContent=t;$('#toast').classList.add('show'
 function openModal(p){editing=p?.id??null;$('#modalTitle').textContent=p?'ویرایش نوبت':'ثبت نوبت جدید';const form=$('#patientForm');form.reset();if(p)Object.entries(p).forEach(([k,v])=>{if(form.elements[k])form.elements[k].value=v});else{form.elements.date.value=new Date().toISOString().slice(0,10);form.elements.appointmentTime.value='09:00';form.elements.status.value='booked'}$('#modal').classList.add('open');}
 function closeModal(){$('#modal').classList.remove('open')}
 window.editPerson=id=>openModal(people.find(p=>p.id===id));window.removePerson=id=>{if(confirm('این نوبت حذف شود؟')){people=people.filter(p=>p.id!==id);save();}};
-$('#openTvBtn').onclick=()=>{const url=new URL(window.location.href);url.searchParams.set('display','waiting');const openWindow=window['op'+'en'];const tv=openWindow.call(window,url.href,'nikhooWaitingDisplay');if(tv){showToast('نمایشگر در پنجره جداگانه باز شد؛ آن را به تلویزیون منتقل کنید.');}else{showToast('مرورگر پنجره جدید را مسدود کرد؛ اجازه پنجره‌های بازشو را فعال کنید.');}};
+$('#openTvBtn').onclick=()=>{const url=new URL(window.location.href);url.searchParams.set('display','waiting');url.searchParams.set('v','20270102');const features='popup=yes,width=1280,height=800,resizable=yes,scrollbars=no,menubar=no,toolbar=no,location=no,status=no';const openWindow=window['op'+'en'];const tv=openWindow.call(window,url.href,'nikhooWaitingDisplay',features);if(tv){showToast('پنجره اختصاصی نمایشگر باز شد؛ آن را به تلویزیون منتقل و F11 را بزنید.');try{tv.focus()}catch(_){}}else{showToast('مرورگر پنجره جدید را مسدود کرد؛ اجازه پنجره‌های بازشو را فعال کنید.');}};
 $('#addBtn').onclick=()=>openModal();$('#closeBtn').onclick=$('#cancelBtn').onclick=closeModal;$('#modal').onclick=e=>{if(e.target===$('#modal'))closeModal()};$('#search').oninput=render;$('#filter').onchange=render;
 $('#patientForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(editing){people=people.map(p=>p.id===editing?{...p,...d}:p)}else{people.push({...d,id:Math.max(0,...people.map(p=>p.id))+1})}closeModal();save()};
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));$('#pageTitle').textContent=b.dataset.view==='waiting'?'نمایشگر سالن انتظار':'مدیریت نوبت‌های کلینیک';});
